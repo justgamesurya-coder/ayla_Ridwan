@@ -16,7 +16,10 @@ const CONFIG = {
   // 3. OPSIONAL: REKENING / E-WALLET AMPLOP DIGITAL (Kosongkan [] jika belum ingin ditampilkan)
   // Contoh pengisian:
   // { bank: "BANK BCA", number: "1234 5678 90", raw: "1234567890", holder: "a.n Kayla Zahrotusita" }
-  BANK_ACCOUNTS: []
+  BANK_ACCOUNTS: [
+    { bank: "BANK BCA", number: "1671 9241 05", raw: "1671924105", holder: "a.n Muhamad Ridwan" },
+    { bank: "BANK BNI", number: "2095 0244 15", raw: "2095024415", holder: "a.n Kayla Zahrotusita" }
+  ]
 };
 
 const LOCAL_STORAGE_KEY = "undangan_kayla_ridwan_rsvp_cache";
