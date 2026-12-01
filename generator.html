@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Generator Link Tamu — Kayla &amp; Ridwan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230d0e12'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23d8b888'>K%26R</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      padding: 22px 14px 60px;
+    }
+    .admin-container {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .admin-header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 26px 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-champagne);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-champagne);
+      color: var(--champagne-bright);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .card-generator {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-champagne);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--champagne-bright);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .template-select-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .template-select-grid { grid-template-columns: 1fr; }
+    }
+    .template-btn {
+      padding: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .template-btn.active {
+      border-color: var(--champagne);
+      background: var(--bg-glass);
+      color: var(--champagne-bright);
+    }
+    .preview-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--text-soft);
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .btn-action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-wa {
+      flex: 1;
+      min-width: 170px;
+      background: #1f7a43;
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-copy-msg {
+      flex: 1;
+      min-width: 170px;
+      background: var(--champagne-gradient);
+      color: #fffcf5;
+      font-weight: 700;
+      border: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text-soft);
+      border: 1px solid var(--border-champagne);
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .batch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+    .batch-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="admin-container">
+    <header class="admin-header">
+      <div class="admin-badge">🔒 PORTAL KHUSUS PENGANTIN</div>
+      <h1 class="section-title" style="font-size: 1.9rem;">Generator Link Tamu Undangan</h1>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Pernikahan Kayla Zahrotusita (Kekey) &amp; Muhamad Ridwan &bull; Sabtu, 12 Desember 2026
+      </p>
+      <div style="margin-top: 14px;">
+        <a href="index.html" target="_blank" class="btn-outline">↗ Buka Halaman Undangan Utama</a>
+      </div>
+    </header>
+
+    <!-- Single Guest Generator -->
+    <section class="card-generator">
+      <h2 class="card-title">1. Buat Link &amp; Pesan WhatsApp (Satuan)</h2>
+
+      <div class="form-group">
+        <label class="form-label" for="onlineUrlInput">URL Undangan GitHub Pages Anda:</label>
+        <input type="url" id="onlineUrlInput" class="form-control" placeholder="https://username.github.io/undangan-kayla-ridwan/">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="guestName">Nama Tamu Undangan *</label>
+        <input type="text" id="guestName" class="form-control" value="Bpk. Hendra &amp; Keluarga" placeholder="Contoh: Bpk. Budi &amp; Keluarga / Sahabat">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="guestPhone">Nomor WhatsApp Tamu (Opsional, cth: 0812...)</label>
+        <input type="tel" id="guestPhone" class="form-control" placeholder="Contoh: 081234567890">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Pilih Gaya Pesan WhatsApp:</label>
+        <div class="template-select-grid">
+          <button type="button" class="template-btn active" data-tmpl="formal" onclick="switchTemplate('formal')">Formal &amp; Santun</button>
+          <button type="button" class="template-btn" data-tmpl="santai" onclick="switchTemplate('santai')">Santai / Teman</button>
+          <button type="button" class="template-btn" data-tmpl="singkat" onclick="switchTemplate('singkat')">Singkat &amp; Rapi</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Preview Link Personal:</label>
+        <div id="linkPreview" style="background: rgba(255,255,255,0.78); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle); font-family: monospace; font-size: 0.82rem; color: var(--champagne-bright); word-break: break-all;"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Preview Pesan WhatsApp:</label>
+        <div class="preview-box" id="msgPreview"></div>
+      </div>
+
+      <div class="btn-action-group">
+        <button type="button" class="btn-copy-msg" onclick="copyFullMessage()">Salin Pesan WA</button>
+        <a href="#" target="_blank" class="btn-wa" id="btnSendWa" onclick="openWhatsApp(event)">Kirim Langsung WA</a>
+        <button type="button" class="btn-outline" onclick="copyLinkOnly()">Salin Link Saja</button>
+        <a href="#" target="_blank" class="btn-outline" id="btnTestInvite">Tes Link</a>
+      </div>
+    </section>
+
+    <!-- Batch Generator -->
+    <section class="card-generator">
+      <h2 class="card-title">2. Generate Banyak Tamu Sekaligus (Batch)</h2>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+        Tempelkan daftar nama tamu (1 nama per baris):
+      </p>
+      <textarea id="batchInput" class="form-control" rows="5" placeholder="Contoh:&#10;Ibu Mimin (Ket. RT.02)&#10;Bpk. Uye (Ket. RW.03)&#10;Sahabat Alumni SMK PGRI"></textarea>
+
+      <div style="display: flex; gap: 10px; margin-top: 12px;">
+        <button type="button" class="btn-submit" onclick="generateBatch()" style="margin: 0; padding: 11px 18px;">⚡ Generate Semua Link</button>
+        <button type="button" class="btn-outline" onclick="clearBatch()">Reset</button>
+      </div>
+
+      <div id="batchResults" style="margin-top: 16px;"></div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastBox"></div>
+
+  <script>
+    let activeTemplate = "formal";
+
+    const TEMPLATES = {
+      formal: (name, link) =>
+`Kepada Yth.
+Bapak/Ibu/Saudara/i:
+*${name}*
+
+_Assalamu’alaikum Warahmatullahi Wabarakatuh_
+
+Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+
+*Kayla Zahrotusita (Kekey)*
+&
+*Muhamad Ridwan (Ridwan)*
+
+Yang insya Allah akan diselenggarakan pada:
+🗓 *Sabtu, 12 Desember 2026*
+⏰ Akad: 09.00 WIB | Resepsi: 10.00 WIB s/d Selesai
+📍 Kediaman Mempelai Wanita — Karang Asem Timur, Gg. Satria Rt. 02 Rw. 03, Citeureup, Bogor
+
+Informasi lengkap acara, petunjuk arah Google Maps, dan konfirmasi kehadiran dapat diakses melalui tautan undangan digital berikut:
+👉 ${link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan do'a restu.
+
+_Wassalamu’alaikum Warahmatullahi Wabarakatuh_
+
+Kami yang berbahagia,
+*Kel. Bpk. Fadli & Kel. Bpk. Usman*
+*Kayla & Ridwan*`,
+
+      santai: (name, link) =>
+`Halo *${name}*! 👋
+
+Semoga selalu sehat dan bahagia ya.
+
+Dengan penuh rasa syukur, kami ingin mengundang kamu untuk hadir di hari spesial pernikahan kami:
+
+💍 *Kayla (Kekey) & Ridwan*
+🗓 Sabtu, 12 Desember 2026
+📍 Gg. Satria, Karang Asem Timur, Citeureup - Bogor
+
+Detail jadwal, petunjuk arah Google Maps, dan kolom ucapan sudah tersedia di link undangan ini ya:
+👉 ${link}
+
+Ditunggu kehadiran dan doa restunya ya! ✨
+
+Salam hangat,
+*Kayla & Ridwan*`,
+
+      singkat: (name, link) =>
+`Undangan Pernikahan Digital
+
+Kepada Yth. *${name}*
+
+Kami mengundang Bapak/Ibu/Saudara/i menghadiri pernikahan kami:
+*Kayla Zahrotusita & Muhamad Ridwan*
+Sabtu, 12 Desember 2026 • Gg. Satria, Citeureup, Bogor
+
+Buka tautan undangan & peta lokasi:
+👉 ${link}
+
+Terima kasih atas doa restunya.
+*Kayla & Ridwan*`
+    };
+
+    function detectDefaultUrl() {
+      const href = window.location.href.split("?")[0].split("#")[0];
+      if (href.startsWith("http")) {
+        return href.replace(/generator\.html$/i, "");
+      }
+      return "https://username.github.io/undangan-kayla-ridwan/";
+    }
+
+    function getBaseUrl() {
+      const inp = document.getElementById("onlineUrlInput");
+      let val = inp && inp.value.trim() ? inp.value.trim() : detectDefaultUrl();
+      if (!val.endsWith("/") && !val.endsWith(".html")) val += "/";
+      return val;
+    }
+
+    function updatePreview() {
+      const name = document.getElementById("guestName").value.trim() || "Tamu Undangan";
+      const fullUrl = `${getBaseUrl()}?to=${encodeURIComponent(name)}`;
+      document.getElementById("linkPreview").textContent = fullUrl;
+      document.getElementById("btnTestInvite").href = fullUrl;
+      document.getElementById("msgPreview").textContent = (TEMPLATES[activeTemplate] || TEMPLATES.formal)(name, fullUrl);
+    }
+
+    function switchTemplate(key) {
+      activeTemplate = key;
+      document.querySelectorAll(".template-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tmpl === key);
+      });
+      updatePreview();
+    }
+
+    function copyFullMessage() {
+      copyToClipboard(document.getElementById("msgPreview").textContent);
+      showToast("Pesan WhatsApp lengkap berhasil disalin!");
+    }
+
+    function copyLinkOnly() {
+      copyToClipboard(document.getElementById("linkPreview").textContent);
+      showToast("Link undangan berhasil disalin!");
+    }
+
+    function openWhatsApp(e) {
+      e.preventDefault();
+      let phone = document.getElementById("guestPhone").value.trim().replace(/[^0-9]/g, "");
+      const msg = document.getElementById("msgPreview").textContent;
+      if (phone.startsWith("0")) phone = "62" + phone.slice(1);
+      const url = phone
+        ? `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function generateBatch() {
+      const lines = document.getElementById("batchInput").value.split("\n").map((s) => s.trim()).filter(Boolean);
+      const box = document.getElementById("batchResults");
+      if (!lines.length) {
+        showToast("Masukkan minimal 1 nama tamu.");
+        return;
+      }
+      const base = getBaseUrl();
+      box.innerHTML = `<div style="margin-bottom:8px; color:var(--champagne); font-size:0.86rem; font-weight:700;">Hasil (${lines.length} Tamu):</div>` +
+        lines.map((name) => {
+          const link = `${base}?to=${encodeURIComponent(name)}`;
+          return `
+            <div class="batch-item">
+              <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60%;">
+                <div style="font-weight:700; font-size:0.86rem; color:var(--text-main);">${escapeHtml(name)}</div>
+                <div style="font-size:0.74rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis;">${escapeHtml(link)}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="batch-btn" style="background:var(--champagne-gradient); color:#fffcf5;" onclick="copyBatchMsg('${encodeURIComponent(name)}','${encodeURIComponent(link)}')">Salin</button>
+                <button type="button" class="batch-btn" style="background:#1f7a43; color:#ffffff;" onclick="sendBatchWa('${encodeURIComponent(name)}','${encodeURIComponent(link)}')">WA</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      showToast(`Berhasil membuat ${lines.length} link tamu!`);
+    }
+
+    function copyBatchMsg(encName, encLink) {
+      const name = decodeURIComponent(encName);
+      const msg = TEMPLATES[activeTemplate](name, decodeURIComponent(encLink));
+      copyToClipboard(msg);
+      showToast(`Pesan untuk "${name}" berhasil disalin!`);
+    }
+
+    function sendBatchWa(encName, encLink) {
+      const msg = TEMPLATES[activeTemplate](decodeURIComponent(encName), decodeURIComponent(encLink));
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function clearBatch() {
+      document.getElementById("batchInput").value = "";
+      document.getElementById("batchResults").innerHTML = "";
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._id);
+      showToast._id = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const urlInput = document.getElementById("onlineUrlInput");
+      urlInput.value = detectDefaultUrl();
+      urlInput.addEventListener("input", updatePreview);
+      document.getElementById("guestName").addEventListener("input", updatePreview);
+      updatePreview();
+    });
+  </script>
+</body>
+</html>

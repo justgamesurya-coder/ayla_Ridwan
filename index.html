@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan Online — Kayla &amp; Ridwan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23f6efe2' stroke='%239a702e' stroke-width='3'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%238e6321'>K%26R</text></svg>">
+  <meta name="description" content="Undangan Pernikahan Kayla Zahrotusita (Kekey) & Muhamad Ridwan. Sabtu, 12 Desember 2026 di Karang Asem Timur, Gg. Satria Rt.02 Rw.03, Citeureup - Bogor.">
+
+  <!-- Open Graph / Meta Social (WhatsApp Preview) -->
+  <meta property="og:title" content="The Wedding of Kayla &amp; Ridwan">
+  <meta property="og:description" content="Sabtu, 12 Desember 2026 • Citeureup, Bogor. Mohon doa restu dan kehadiran Bapak/Ibu/Saudara/i.">
+  <meta property="og:image" content="1%20(1).jpeg">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="cover-locked">
+
+  <!-- 3D Kelopak Melati Adat Sunda -->
+  <canvas id="canvas3d"></canvas>
+
+  <!-- =========================================================================
+       SAMPUL UNDANGAN ADAT SUNDA (SERI KESUMA PRIYANGAN)
+       ========================================================================= -->
+  <div class="cover-overlay" id="coverOverlay">
+    <div class="cover-backdrop" aria-hidden="true"></div>
+    <div class="cover-card">
+      <div class="cover-top-content">
+        <!-- Ornamen Mahkota Siger Sunda Halus -->
+        <svg class="siger-emblem" viewBox="0 0 180 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M90 8 C96 22 108 34 128 32 C146 30 162 18 172 10 C166 28 152 46 128 52 C110 56 96 50 90 42 C84 50 70 56 52 52 C28 46 14 28 8 10 C18 18 34 30 52 32 C72 34 84 22 90 8 Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M90 16 L97 30 L90 40 L83 30 Z" fill="currentColor"/>
+          <path d="M36 56 Q90 70 144 56" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="90" cy="60" r="3" fill="currentColor"/>
+          <circle cx="72" cy="59" r="2" fill="currentColor" opacity="0.75"/>
+          <circle cx="108" cy="59" r="2" fill="currentColor" opacity="0.75"/>
+        </svg>
+
+        <p class="cover-subtitle">The Wedding Of</p>
+        <div class="cover-monogram">K<span>&amp;</span>R</div>
+        <h1 class="cover-title">Kayla &amp; Ridwan</h1>
+        <p class="cover-date">Sabtu, 12 Desember 2026</p>
+
+        <div class="guest-box">
+          <div class="guest-to">Kepada Yth. Bapak/Ibu/Saudara/i:</div>
+          <div class="guest-name" id="coverGuestName">Tamu Undangan</div>
+        </div>
+
+        <button type="button" class="btn-open" id="btnOpenInvitation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          Buka Undangan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Musik Latar: Bruno Mars - Marry You -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="bruno%20mars%20-%20marry%20you.mp3" type="audio/mpeg">
+  </audio>
+
+  <button type="button" class="music-toggle" id="btnMusicToggle" title="Putar / Jeda Musik" aria-label="Putar atau Jeda Musik">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+  </button>
+
+  <!-- =========================================================================
+       KONTEN UTAMA UNDANGAN
+       ========================================================================= -->
+  <main class="container">
+
+    <!-- Hero -->
+    <header class="hero-section">
+      <!-- Ornamen Siger Sunda Elegan -->
+      <svg class="siger-emblem siger-emblem-hero" viewBox="0 0 180 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M90 8 C96 22 108 34 128 32 C146 30 162 18 172 10 C166 28 152 46 128 52 C110 56 96 50 90 42 C84 50 70 56 52 52 C28 46 14 28 8 10 C18 18 34 30 52 32 C72 34 84 22 90 8 Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.14"/>
+        <path d="M90 16 L97 30 L90 40 L83 30 Z" fill="currentColor"/>
+        <path d="M36 56 Q90 70 144 56" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="90" cy="60" r="3" fill="currentColor"/>
+        <circle cx="72" cy="59" r="2" fill="currentColor" opacity="0.75"/>
+        <circle cx="108" cy="59" r="2" fill="currentColor" opacity="0.75"/>
+      </svg>
+
+      <p class="hero-kicker">The Wedding Of</p>
+      <div class="hero-frame">
+        <img src="1%20(1).jpeg" alt="Kayla &amp; Ridwan">
+      </div>
+      <h1 class="hero-couple">Kayla &amp; Ridwan</h1>
+      <p class="hero-date">Sabtu, 12 Desember 2026 &bull; Citeureup, Bogor</p>
+
+      <div class="divider-ornament" aria-hidden="true">
+        <span></span>
+        <!-- Ornamen Bunga Melati Sunda -->
+        <svg viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 4 C19 9 19 13 16 15 C13 13 13 9 16 4 Z M16 28 C19 23 19 19 16 17 C13 19 13 23 16 28 Z M4 16 C9 13 13 13 15 16 C13 19 9 19 4 16 Z M28 16 C23 13 19 13 17 16 C19 19 23 19 28 16 Z"/>
+          <circle cx="16" cy="16" r="2.2"/>
+        </svg>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- Doa & Ayat Suci -->
+    <section class="glass-card reveal-block" style="text-align: center;">
+      <p class="prayer-lead">
+        "Ya Allah, jika Engkau memperkenankan putra-putri kami untuk membuka lembaran hidup baru, maka ijinkanlah kami menikahkan mereka."
+      </p>
+      <div class="prayer-line"></div>
+      <p class="prayer-verse">
+        "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+      </p>
+      <div class="prayer-ref">(QS. AR-RUM : 21)</div>
+    </section>
+
+    <!-- Kedua Mempelai -->
+    <section class="glass-card reveal-block">
+      <h2 class="section-title">Mempelai</h2>
+      <p class="section-desc">Dengan segala kerendahan hati dan ungkapan syukur atas karunia Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Resepsi Pernikahan putra-putri kami:</p>
+
+      <!-- Mempelai Wanita -->
+      <div class="couple-card">
+        <div class="couple-photo-wrapper">
+          <img src="bride_kayla.jpg" alt="Kayla Zahrotusita" class="couple-photo">
+        </div>
+        <h3 class="couple-name">Kayla Zahrotusita</h3>
+        <span class="couple-nickname">Kekey</span>
+        <p class="couple-parents">
+          Putri ke-2 dari:<br>
+          <strong>Bpk. Fadli &amp; Ibu Neneng</strong>
+        </p>
+      </div>
+
+      <div class="couple-ampersand">&amp;</div>
+
+      <!-- Mempelai Pria -->
+      <div class="couple-card">
+        <div class="couple-photo-wrapper">
+          <img src="groom_ridwan.jpg" alt="Muhamad Ridwan" class="couple-photo">
+        </div>
+        <h3 class="couple-name">Muhamad Ridwan</h3>
+        <span class="couple-nickname">Ridwan</span>
+        <p class="couple-parents">
+          Putra ke-2 dari:<br>
+          <strong>Bpk. Usman &amp; Ibu Sarnani (Almh)</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- Hitung Mundur -->
+    <section class="glass-card reveal-block" style="text-align: center;">
+      <h2 class="section-title">Menuju Hari Bahagia</h2>
+      <p class="section-desc">Menghitung hari menuju ikatan suci pernikahan kami pada Sabtu, 12 Desember 2026:</p>
+
+      <div class="countdown-box">
+        <div class="countdown-item">
+          <div class="countdown-number" id="days">00</div>
+          <div class="countdown-label">Hari</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="hours">00</div>
+          <div class="countdown-label">Jam</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="minutes">00</div>
+          <div class="countdown-label">Menit</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="seconds">00</div>
+          <div class="countdown-label">Detik</div>
+        </div>
+      </div>
+
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Kayla+Zahrotusita+%26+Muhamad+Ridwan&dates=20261212T020000Z/20261212T080000Z&details=Akad+Nikah+dan+Resepsi+Pernikahan+Kayla+%26+Ridwan&location=Karang+Asem+Timur,+Gg.+Satria+Rt.+02+Rw.+03,+Ds.+Karang+Asem,+Kec.+Citeureup+-+Bogor" target="_blank" rel="noopener" class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        Simpan ke Google Calendar
+      </a>
+    </section>
+
+    <!-- Rangkaian Acara & Lokasi -->
+    <section class="glass-card reveal-block" id="sectionAcara">
+      <h2 class="section-title">Rangkaian Acara &amp; Lokasi</h2>
+      <p class="section-desc">Yang insya Allah akan diselenggarakan pada:</p>
+
+      <!-- Akad Nikah -->
+      <div class="event-item">
+        <h3 class="event-title">Akad Nikah</h3>
+        <div class="event-detail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Sabtu, 12 Desember 2026
+        </div>
+        <div class="event-detail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Pukul : 09.00 WIB s/d Selesai
+        </div>
+        <div class="event-location">
+          <strong>Tempat : Kediaman Mempelai Wanita</strong><br>
+          Karang Asem Timur, Gg. Satria Rt. 02 Rw. 03<br>
+          Ds. Karang Asem, Kec. Citeureup - Bogor
+        </div>
+      </div>
+
+      <!-- Resepsi -->
+      <div class="event-item" style="margin-bottom: 6px;">
+        <h3 class="event-title">Resepsi Pernikahan</h3>
+        <div class="event-detail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Sabtu, 12 Desember 2026
+        </div>
+        <div class="event-detail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Pukul : 10.00 WIB s/d Selesai
+        </div>
+        <div class="event-location">
+          <strong>Tempat : Kediaman Mempelai Wanita</strong><br>
+          Karang Asem Timur, Gg. Satria Rt. 02 Rw. 03<br>
+          Ds. Karang Asem, Kec. Citeureup - Bogor
+        </div>
+      </div>
+
+      <a href="https://maps.google.com/?q=-6.492554,106.879326" target="_blank" rel="noopener" class="btn-maps" id="btnGoogleMaps">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        Buka Petunjuk Arah di Google Maps
+      </a>
+    </section>
+
+    <!-- Taman Interlude 3D Bergerak (Antara Lokasi & Kehadiran — Gaya Seri Kesuma) -->
+    <div class="scenic-interlude reveal-block" id="scenicInterlude" aria-hidden="true">
+      <div class="interlude-mist-top"></div>
+      <canvas id="interludeCanvas3d" class="interlude-canvas3d"></canvas>
+      <div class="interlude-mist-bottom"></div>
+    </div>
+
+    <!-- Buku Tamu & RSVP / Konfirmasi Kehadiran (Google Spreadsheet Backend) -->
+    <section class="glass-card glass-card-songket reveal-block" id="sectionRsvp">
+      <!-- Ilustrasi Wadah Hantaran / Tepak Adat Sunda Beranimasi -->
+      <div class="rsvp-heritage-emblem" id="rsvpEmblem" aria-hidden="true">
+        <svg viewBox="0 0 112 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="emblem-tray">
+            <path d="M26 42 L86 42 L80 56 L32 56 Z" fill="rgba(168,124,56,0.18)" stroke="#9a702e" stroke-width="1.6"/>
+            <path class="emblem-dome" d="M32 42 C32 32 42 28 56 28 C70 28 80 32 80 42" stroke="#9a702e" stroke-width="1.5" fill="rgba(228,178,186,0.3)"/>
+            <rect class="emblem-box-l" x="41" y="33" width="12" height="9" rx="2" fill="#e8c882" stroke="#8e6321" stroke-width="1.2"/>
+            <rect class="emblem-box-r" x="59" y="33" width="12" height="9" rx="2" fill="#e8c882" stroke="#8e6321" stroke-width="1.2"/>
+            <path class="emblem-jewel" d="M56 15 L60.5 24.5 L56 29 L51.5 24.5 Z" fill="#9a702e"/>
+            <path class="emblem-sash" d="M18 59 C34 53 78 53 94 59" stroke="#b83b56" stroke-width="2.1" stroke-linecap="round" opacity="0.65"/>
+          </g>
+          <path class="emblem-sparkle emblem-sparkle-l" d="M17 20 L18.8 25.2 L24 27 L18.8 28.8 L17 34 L15.2 28.8 L10 27 L15.2 25.2 Z" fill="#c89d4e"/>
+          <path class="emblem-sparkle emblem-sparkle-r" d="M95 16 L96.6 20.4 L101 22 L96.6 23.6 L95 28 L93.4 23.6 L89 22 L93.4 20.4 Z" fill="#c89d4e"/>
+        </svg>
+      </div>
+      <h2 class="section-title">Kehadiran &amp; Buku Tamu</h2>
+      <p class="section-desc">Mohon konfirmasi kehadiran dan kirimkan doa restu untuk Kayla &amp; Ridwan:</p>
+
+      <!-- Ringkasan Statistik RSVP -->
+      <div class="rsvp-stats">
+        <div class="stat-pill">
+          <strong id="statHadir">0</strong>
+          <span>Hadir</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statRagu">0</strong>
+          <span>Masih Ragu</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="statTidak">0</strong>
+          <span>Berhalangan</span>
+        </div>
+      </div>
+
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label class="form-label" for="inputName">Nama Tamu Undangan *</label>
+          <input type="text" id="inputName" class="form-control" placeholder="Contoh: Bpk. Ahmad &amp; Keluarga" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="selectAttendance">Konfirmasi Kehadiran *</label>
+          <select id="selectAttendance" class="form-control" required>
+            <option value="Hadir">Insya Allah Hadir</option>
+            <option value="Tidak Hadir">Berhalangan Hadir</option>
+            <option value="Masih Ragu">Masih Ragu / Belum Pasti</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="selectGuestCount">Jumlah Tamu</label>
+          <select id="selectGuestCount" class="form-control">
+            <option value="1">1 Orang</option>
+            <option value="2">2 Orang</option>
+            <option value="3">3 Orang</option>
+            <option value="4">4 Orang atau Lebih</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputMessage">Ucapan &amp; Doa Restu *</label>
+          <textarea id="inputMessage" class="form-control" placeholder="Tuliskan doa terbaik Anda untuk kedua mempelai..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnSubmitRsvp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span id="btnSubmitText">Kirim Ucapan &amp; Konfirmasi</span>
+        </button>
+      </form>
+
+      <div class="wishes-header">
+        <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: var(--champagne-bright);">
+          Ucapan &amp; Doa (<span id="totalWishesCount">0</span>)
+        </h3>
+        <button type="button" id="btnRefreshWishes" style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; gap: 5px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"></path></svg>
+          Muat Ulang
+        </button>
+      </div>
+
+      <div class="wishes-list" id="wishesContainer">
+        <div style="text-align: center; color: var(--text-muted); padding: 24px 0;" id="loadingWishes">
+          Memuat ucapan &amp; doa restu...
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Momen Bahagia (Gaya Detik Bahagia — Referensi Gambar 2) -->
+    <section class="glass-card glass-card-songket gallery-kesuma-card reveal-block" id="sectionGallery">
+      <div class="gallery-header-kesuma">
+        <!-- Ornamen Pohon Kembang Goyang / Manggar Emas Kiri -->
+        <svg class="manggar-ornament left" viewBox="0 0 64 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 136 L32 38" stroke="#9a702e" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M22 136 Q32 122 42 136 Z" fill="#9a702e" fill-opacity="0.35" stroke="#9a702e" stroke-width="1.2"/>
+          <ellipse cx="32" cy="40" rx="22" ry="30" fill="#c89d4e" fill-opacity="0.16" stroke="#9a702e" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <path d="M32 32 C22 16 14 22 22 36 M32 32 C42 16 50 22 42 36 M32 46 C20 38 14 48 24 54 M32 46 C44 38 50 48 40 54" stroke="#9a702e" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="32" cy="14" r="3" fill="#9a702e"/><circle cx="19" cy="24" r="2.4" fill="#b48a3e"/><circle cx="45" cy="24" r="2.4" fill="#b48a3e"/>
+          <circle cx="16" cy="42" r="2.4" fill="#b48a3e"/><circle cx="48" cy="42" r="2.4" fill="#b48a3e"/><circle cx="32" cy="36" r="3.5" fill="#9a702e"/>
+        </svg>
+
+        <div class="gallery-header-center">
+          <div class="gallery-crest" aria-hidden="true">✦</div>
+          <h2 class="section-title gallery-title-kesuma">DETIK BAHAGIA</h2>
+          <p class="section-desc gallery-sub-kesuma">Potret kisah yang membawa kami menuju satu janji suci (ketuk foto untuk memperbesar):</p>
+        </div>
+
+        <!-- Ornamen Pohon Kembang Goyang / Manggar Emas Kanan -->
+        <svg class="manggar-ornament right" viewBox="0 0 64 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 136 L32 38" stroke="#9a702e" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M22 136 Q32 122 42 136 Z" fill="#9a702e" fill-opacity="0.35" stroke="#9a702e" stroke-width="1.2"/>
+          <ellipse cx="32" cy="40" rx="22" ry="30" fill="#c89d4e" fill-opacity="0.16" stroke="#9a702e" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <path d="M32 32 C22 16 14 22 22 36 M32 32 C42 16 50 22 42 36 M32 46 C20 38 14 48 24 54 M32 46 C44 38 50 48 40 54" stroke="#9a702e" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="32" cy="14" r="3" fill="#9a702e"/><circle cx="19" cy="24" r="2.4" fill="#b48a3e"/><circle cx="45" cy="24" r="2.4" fill="#b48a3e"/>
+          <circle cx="16" cy="42" r="2.4" fill="#b48a3e"/><circle cx="48" cy="42" r="2.4" fill="#b48a3e"/><circle cx="32" cy="36" r="3.5" fill="#9a702e"/>
+        </svg>
+      </div>
+
+      <div class="gallery-grid gallery-grid-kesuma">
+        <div class="gallery-item" data-index="0">
+          <img src="1%20(1).jpeg" alt="Prewedding Kayla &amp; Ridwan 1" class="gallery-img" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-badge-hint">🔍 Lihat Foto</span></div>
+        </div>
+        <div class="gallery-item" data-index="1">
+          <img src="1%20(2).jpeg" alt="Prewedding Kayla &amp; Ridwan 2" class="gallery-img" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-badge-hint">🔍 Lihat Foto</span></div>
+        </div>
+        <div class="gallery-item" data-index="2">
+          <img src="1%20(3).jpeg" alt="Prewedding Kayla &amp; Ridwan 3" class="gallery-img" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-badge-hint">🔍 Lihat Foto</span></div>
+        </div>
+        <div class="gallery-item" data-index="3">
+          <img src="1%20(4).jpeg" alt="Prewedding Kayla &amp; Ridwan 4" class="gallery-img" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-badge-hint">🔍 Lihat Foto</span></div>
+        </div>
+        <div class="gallery-item" data-index="4">
+          <img src="gallery_kayla_street.jpg" alt="Potret Kayla" class="gallery-img" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-badge-hint">🔍 Lihat Foto</span></div>
+        </div>
+        <div class="gallery-item" data-index="5">
+          <img src="gallery_ridwan_street.jpg" alt="Potret Ridwan" class="gallery-img" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-badge-hint">🔍 Lihat Foto</span></div>
+        </div>
+        <div class="gallery-item gallery-item-wide" data-index="6">
+          <img src="gallery_bouquet_heels.jpg" alt="Detail Buket &amp; Langkah Awal" class="gallery-img" loading="lazy">
+          <div class="gallery-overlay"><span class="gallery-badge-hint">🔍 Lihat Foto</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tanda Kasih & Kirim Kado -->
+    <section class="glass-card glass-card-songket reveal-block">
+      <h2 class="section-title">Tanda Kasih</h2>
+      <p class="section-desc">Doa restu dan kehadiran Anda merupakan karunia terindah bagi kami. Apabila berkenan mengirimkan tanda kasih atau kado, dapat melalui:</p>
+
+      <!-- Bank Accounts rendered dynamically if configured in app.js -->
+      <div id="bankAccountsContainer"></div>
+
+      <!-- Alamat Pengiriman Kado Fisik -->
+      <div class="gift-card">
+        <div class="gift-label">Kirim Kado / Bingkisan</div>
+        <div class="gift-value">Kediaman Mempelai Wanita (Kayla)</div>
+        <p class="gift-sub">
+          Karang Asem Timur, Gg. Satria Rt. 02 Rw. 03<br>
+          Ds. Karang Asem, Kec. Citeureup - Kab. Bogor
+        </p>
+        <button type="button" class="btn-copy" onclick="copyText('Kediaman Mempelai Wanita (Kayla), Karang Asem Timur Gg. Satria Rt. 02 Rw. 03, Ds. Karang Asem, Kec. Citeureup - Bogor', 'Alamat pengiriman kado berhasil disalin!')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+          Salin Alamat Lengkap
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer reveal-block">
+      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan do'a restu kepada kedua putra-putri kami.</p>
+      <p style="margin-top: 14px; color: var(--champagne-bright); font-weight: 700;">
+        Kami yang berbahagia:<br>
+        Kel. Bpk. Fadli &nbsp;&bull;&nbsp; Kel. Bpk. Usman
+      </p>
+      <div class="footer-sign">Kayla &amp; Ridwan</div>
+      <div style="font-size: 0.78rem; color: var(--text-soft); display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px;">
+        <span>Karang Asem Timur &bull; Citeureup, Bogor</span>
+        <a href="generator.html" title="Portal Khusus Pengantin (Buat Link Tamu WA)" style="color: inherit; opacity: 0.45; text-decoration: none;">🔒</a>
+      </div>
+
+      <div class="creator-contact-box">
+        <span class="powered-by-text">powered by</span>
+        <div class="brand-name-row">
+          <span>OUR WEDDING </span><a href="https://wa.me/628881789391" target="_blank" rel="noopener noreferrer" class="brand-accent-link" id="btnCreatorWa">LINK</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Fullscreen Lightbox (Galeri Foto) -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Galeri Foto">
+    <div class="lightbox-topbar">
+      <div class="lightbox-counter-badge" id="lightboxCounter">1 / 7</div>
+      <button type="button" class="lightbox-close-btn" id="lightboxClose" aria-label="Tutup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Foto Sebelumnya">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="lightbox-media-wrapper">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Preview Foto" class="lightbox-img" id="lightboxImg">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+      <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Foto Selanjutnya">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="lightbox-thumbs-container" id="lightboxThumbs"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script src="three_scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
